@@ -1,11 +1,48 @@
 
-This directory is intended for PlatformIO Test Runner and project tests.
+# ESP32 Millis-Based Task Scheduler (Queue-Based)
 
-Unit Testing is a software testing method by which individual units of
-source code, sets of one or more MCU program modules together with associated
-control data, usage procedures, and operating procedures, are tested to
-determine whether they are fit for use. Unit testing finds problems early
-in the development cycle.
+Bu proje, **ESP32** üzerinde **RTOS kullanmadan**, tamamen `millis()` tabanlı **non-blocking (bloklamasız)** bir görev zamanlayıcı (task scheduler) örneği sunar. Amaç, gömülü sistemlerde birden fazla periyodik görevin aynı anda nasıl yönetilebileceğini ve görev çakışmalarının nasıl ele alınabileceğini göstermektir.
 
-More information about PlatformIO Unit Testing:
-- https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+## Proje Amacı
+- `delay()` kullanmadan zaman kontrollü görev çalıştırma mantığını göstermek  
+- Farklı periyotlara sahip birden fazla görevin aynı sistemde birlikte çalışmasını sağlamak  
+- Görevlerin aynı anda tetiklenmesi durumunda (task collision) kuyruk mantığıyla nasıl yönetileceğini göstermek  
+- RTOS olmayan sistemlerde cooperative multitasking yaklaşımını öğretmek  
+
+## Özellikler
+- `millis()` tabanlı bloklamasız görev zamanlama  
+- Farklı periyotlara sahip çoklu görev yapısı  
+- Görev çakışmalarını (aynı anda tetiklenen görevler) gözlemleme  
+- Kuyruk (queue) mantığıyla görev seçimi  
+- Serial Monitor üzerinden görevlerin çalışma zamanlarının izlenmesi  
+- Eğitim ve akademik amaçlı sade ve anlaşılır kod yapısı  
+
+## Kullanılan Teknolojiler
+- ESP32  
+- C++  
+- PlatformIO  
+- Arduino Framework  
+
+## Çalışma Mantığı
+- Her görev için ayrı bir periyot ve bir sonraki çalışma zamanı tutulur  
+- `loop()` fonksiyonu içerisinde `millis()` değeri kontrol edilerek görevlerin çalışıp çalışmayacağı belirlenir  
+- Aynı anda tetiklenen birden fazla görev olması durumunda görevler bir kuyruk yapısına alınır  
+- Kuyruktan seçilen görev çalıştırılır ve bir sonraki çalışma zamanı güncellenir  
+- Bu yapı sayesinde bloklama ve zaman kayması (drift) problemleri önlenir  
+
+## Projeyi Çalıştırma
+- Proje VS Code ve PlatformIO ile açılır  
+- ESP32 kartı bilgisayara bağlanır  
+- Proje derlenip karta yüklenir  
+- Serial Monitor üzerinden görevlerin çalışması gözlemlenir  
+
+## Notlar
+- Bu proje RTOS kullanmamaktadır  
+- `delay()` fonksiyonu bilinçli olarak kullanılmamıştır  
+- Görev zamanlama mantığını öğrenmek isteyenler için örnek bir çalışmadır  
+- Gömülü sistemler ve mikrodenetleyici dersleri için uygundur  
+
+## Proje Ekibi
+- **Azra Aktaş** – Bilgisayar Mühendisliği Öğrencisi  
+- **Zehra Yüksel** – Proje Üyesi  
+- **Hatice Köse** – Proje Üyesi  
